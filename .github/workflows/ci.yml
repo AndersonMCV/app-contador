@@ -37,7 +37,7 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: 3.35.7
+          flutter-version: 3.38.5
           channel: stable
           cache: true
       - name: Instalacion de dependencias
@@ -54,11 +54,20 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: 3.35.7
+          flutter-version: 3.38.5
           channel: stable
           cache: true
       - name: Instalacion de dependencias
         run: flutter pub get
+      
+      - name: Contruccion Web
+        run: flutter build web --release
+      - name: Subir web
+        uses: actions/upload-artifact@v4  
+        with:
+          name: web-release
+          path: build/web
+
       - name: Construccion del APK
         run: flutter build apk --release
       - name: Subir apk
